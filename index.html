@@ -10,7 +10,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hira
 nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(7,9,15,.66);border-bottom:1px solid rgba(255,255,255,.07)}
 .navin{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:26px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.01em;color:#fff;text-decoration:none}
-.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.45)}
+.mark{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;line-height:1;font-size:14px;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.45)}
 nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav .links a{color:#98a2b8;text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:99px;transition:.15s}
 nav .links a:hover,nav .links a.on{color:#fff;background:rgba(255,255,255,.08)}
@@ -29,15 +29,15 @@ section{margin-top:40px}
 .sec h2{font-size:13px;font-weight:650;letter-spacing:.22em;color:#c7cede;text-transform:uppercase;white-space:nowrap}
 .sec:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{display:flex;align-items:center;gap:14px;padding:17px 18px;border-radius:18px;text-decoration:none;color:inherit;
+.card{display:flex;align-items:center;gap:15px;padding:16px 18px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.22);text-decoration:none;color:inherit;
  background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.085);
  transition:transform .18s,border-color .18s,background .18s;position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at var(--x,50%) var(--y,0%),rgba(129,140,248,.16),transparent 65%);opacity:0;transition:.25s}
 .card:hover{transform:translateY(-3px);border-color:rgba(165,180,252,.45)}
 .card:hover:before{opacity:1}
-.tile{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:750;font-size:16px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.35)}
+.card .tile{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font-weight:750;font-size:17px;color:#fff;margin:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.35)}
 .card b{display:block;font-size:15px;color:#fff;font-weight:620}
-.card span{display:block;font-size:12.5px;color:#8b94ab;margin-top:3px;line-height:1.4}
+.card .meta{display:block;min-width:0}.card .meta span{display:block;font-size:12.5px;color:#8b94ab;margin-top:3px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .arr{margin-left:auto;color:#5b6478;transition:.18s;flex:0 0 auto}
 .card:hover .arr{color:#a5b4fc;transform:translateX(3px)}
 footer{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#69738c;font-size:13px}
