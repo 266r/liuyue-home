@@ -1,25 +1,88 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>服务状态</title><style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;color:#eef1f8;min-height:100vh;
-background:radial-gradient(900px 500px at 15% -10%,#2b3a8f55,transparent),radial-gradient(800px 500px at 90% 0%,#0e749055,transparent),linear-gradient(160deg,#0b0e17,#111827 55%,#0b0e17)}
-main{max-width:820px;margin:0 auto;padding:44px 18px 64px}
-.hero{text-align:center;margin-bottom:34px}.logo{font-size:44px;line-height:1}
-h1{font-size:30px;margin:10px 0 6px;letter-spacing:.02em;background:linear-gradient(90deg,#93c5fd,#67e8f9,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#9aa6bd;margin:0;font-size:14px}
-h2{font-size:13px;color:#8b96ad;margin:30px 2px 12px;letter-spacing:.18em;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
-a.card{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:15px;text-decoration:none;color:#eef1f8;backdrop-filter:blur(8px);transition:.18s}
-a.card:hover{transform:translateY(-2px);border-color:#5b8cff88;background:rgba(255,255,255,.08)}
-.ico{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;font-size:21px;border-radius:12px;background:linear-gradient(145deg,#ffffff1f,#ffffff08);border:1px solid #ffffff14}
-a.card b{display:block;font-size:15px;margin-bottom:2px}a.card span{color:#93a0b8;font-size:12px;line-height:1.35;display:block}
-footer{margin-top:44px;text-align:center;color:#6f7a90;font-size:13px}footer a{color:#8ecbff;text-decoration:none;margin:0 9px}
-.tool,.post{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px;margin-bottom:12px;backdrop-filter:blur(8px)}
-.post p{color:#c3cbdd;line-height:1.75}
-input,textarea{width:100%;background:#0b0e17;color:#eef1f8;border:1px solid #ffffff1f;border-radius:10px;padding:11px;margin:9px 0;font:inherit}
-button{background:linear-gradient(90deg,#4f7cff,#06b6d4);color:#fff;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;font:inherit}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7a8499;margin-right:9px}.ok{background:#34d399;box-shadow:0 0 8px #34d399}.bad{background:#f87171}
-.row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:15px 17px;margin-bottom:10px}
-.row small{color:#93a0b8}
-@media(max-width:560px){main{padding:30px 14px 48px}h1{font-size:25px}.grid{grid-template-columns:1fr 1fr;gap:10px}a.card{flex-direction:column;align-items:flex-start;padding:13px}.ico{width:38px;height:38px;flex-basis:38px}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}}</style></head><body><main><div class="hero"><div class="logo">📡</div><h1>服务状态</h1><p class="sub">Railway 托管 · 浏览器端探活，能连通即绿</p></div><div class="row"><span><span class="dot" id="d0"></span>☁️ 云盘 cloud</span><small id="s0">检测中…</small></div><div class="row"><span><span class="dot" id="d1"></span>📓 笔记 notes</span><small id="s1">检测中…</small></div><div class="row"><span><span class="dot" id="d2"></span>🖥️ 远程 remote</span><small id="s2">检测中…</small></div><div class="row"><span><span class="dot" id="d3"></span>🧭 导航 www</span><small id="s3">检测中…</small></div><div class="row"><span><span class="dot" id="d4"></span>🧰 工具箱 Vercel</span><small id="s4">检测中…</small></div><div class="row"><span><span class="dot" id="d5"></span>✍️ 博客 Netlify</span><small id="s5">检测中…</small></div><div class="row"><span><span class="dot" id="d6"></span>🪞 镜像 Fly</span><small id="s6">检测中…</small></div><div class="row"><span><span class="dot" id="d7"></span>🔗 短链接 Sink</span><small id="s7">检测中…</small></div><div class="row"><span><span class="dot" id="d8"></span>🗞️ 每日新闻 60s</span><small id="s8">检测中…</small></div><footer><a href="https://www.131403.xyz">🧭 导航</a><a href="https://home-seven-puce.vercel.app">🧰 工具箱</a><a href="https://liuyue-home.netlify.app">✍️ 博客</a><a href="https://home-production-d92fa331.up.railway.app">📡 状态</a><a href="https://liuyue-home.fly.dev">🪞 镜像</a></footer></main><script>const S=["https://cloud.131403.xyz", "https://notes.131403.xyz", "https://remote.131403.xyz", "https://www.131403.xyz", "https://home-seven-puce.vercel.app", "https://liuyue-home.netlify.app", "https://liuyue-home.fly.dev", "https://sink.2276521796.workers.dev", "https://60s.2276521796.workers.dev"];
-S.forEach((u,i)=>{let t=Date.now();fetch(u,{mode:'no-cors'}).then(()=>{document.getElementById('d'+i).className='dot ok';document.getElementById('s'+i).textContent='可达 '+(Date.now()-t)+'ms'}).catch(()=>{document.getElementById('d'+i).className='dot bad';document.getElementById('s'+i).textContent='不可达'})});
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务状态 · 131403.xyz</title><meta name="description" content="服务状态"><style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#e6e9f2;background:#07090f;min-height:100vh;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(700px 420px at 12% -5%,rgba(79,70,229,.28),transparent 60%),
+ radial-gradient(640px 400px at 88% 0%,rgba(8,145,178,.20),transparent 60%),
+ radial-gradient(800px 500px at 50% 110%,rgba(190,24,93,.10),transparent 60%),#07090f}
+.bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(#000 0%,transparent 55%)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(7,9,15,.66);border-bottom:1px solid rgba(255,255,255,.07)}
+.navin{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:.01em;color:#fff;text-decoration:none}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff;box-shadow:0 6px 18px rgba(99,102,241,.45)}
+nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{color:#98a2b8;text-decoration:none;font-size:13.5px;padding:7px 12px;border-radius:99px;transition:.15s}
+nav .links a:hover,nav .links a.on{color:#fff;background:rgba(255,255,255,.08)}
+main{max-width:1080px;margin:0 auto;padding:52px 22px 70px}
+.hero{text-align:center;padding:18px 0 38px}
+.clock{font-size:15px;color:#8b94ab;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(34px,6vw,54px);font-weight:750;letter-spacing:-.02em;line-height:1.12;margin:14px 0 12px;color:#fff}
+h1 em{font-style:normal;background:linear-gradient(92deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#98a2b8;font-size:15px}
+.search{margin:30px auto 0;max-width:520px;position:relative}
+.search input{width:100%;padding:14px 18px 14px 44px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;font-size:15px;outline:none;backdrop-filter:blur(10px);transition:.2s}
+.search input:focus{border-color:rgba(129,140,248,.7);box-shadow:0 0 0 4px rgba(99,102,241,.18);background:rgba(255,255,255,.07)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);opacity:.55}
+section{margin-top:40px}
+.sec{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.sec h2{font-size:13px;font-weight:650;letter-spacing:.22em;color:#c7cede;text-transform:uppercase;white-space:nowrap}
+.sec:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{display:flex;align-items:center;gap:14px;padding:17px 18px;border-radius:18px;text-decoration:none;color:inherit;
+ background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.085);
+ transition:transform .18s,border-color .18s,background .18s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(220px 120px at var(--x,50%) var(--y,0%),rgba(129,140,248,.16),transparent 65%);opacity:0;transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(165,180,252,.45)}
+.card:hover:before{opacity:1}
+.tile{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-weight:750;font-size:16px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.35)}
+.card b{display:block;font-size:15px;color:#fff;font-weight:620}
+.card span{display:block;font-size:12.5px;color:#8b94ab;margin-top:3px;line-height:1.4}
+.card .arr{margin-left:auto;color:#5b6478;transition:.18s;flex:0 0 auto}
+.card:hover .arr{color:#a5b4fc;transform:translateX(3px)}
+footer{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#69738c;font-size:13px}
+footer a{color:#98a2b8;text-decoration:none;margin-right:18px}footer a:hover{color:#fff}
+/* tools */
+.bento{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.panel{padding:24px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.028));border:1px solid rgba(255,255,255,.085)}
+.panel h3{font-size:16px;color:#fff;margin-bottom:6px}.panel p{font-size:13px;color:#8b94ab;margin-bottom:14px;line-height:1.6}
+textarea,input.in{width:100%;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.11);border-radius:12px;color:#fff;padding:12px 14px;font:inherit;font-size:14px;outline:none;resize:vertical}
+textarea:focus,input.in:focus{border-color:rgba(129,140,248,.7)}
+.btn{margin-top:12px;background:linear-gradient(92deg,#6366f1,#0891b2);border:0;color:#fff;padding:10px 20px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.out{margin-top:14px;font-variant-numeric:tabular-nums;color:#a5f3fc;font-size:14px;word-break:break-all;line-height:1.7}
+.stats{display:flex;gap:26px;margin-top:14px}.stats div b{font-size:24px;color:#fff;display:block}.stats div span{font-size:12px;color:#8b94ab}
+/* blog */
+.wrap{max-width:760px;margin:0 auto}
+.post{display:grid;grid-template-columns:110px 1fr;gap:26px;padding:30px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.post time{color:#69738c;font-size:13px;padding-top:7px;font-variant-numeric:tabular-nums;line-height:1.7}
+.post h3{font-family:Georgia,"Songti SC","SimSun",serif;font-size:24px;font-weight:600;color:#fff;line-height:1.35}
+.post p{color:#a7b0c4;line-height:1.85;margin-top:10px;font-size:15px}
+.tags{margin-top:14px}.tags i{font-style:normal;font-size:12px;color:#a5b4fc;border:1px solid rgba(165,180,252,.35);padding:3px 10px;border-radius:99px;margin-right:8px}
+/* status */
+.banner{display:flex;align-items:center;gap:16px;padding:24px 26px;border-radius:20px;background:linear-gradient(120deg,rgba(16,185,129,.16),rgba(255,255,255,.04));border:1px solid rgba(52,211,153,.32)}
+.pulse{width:14px;height:14px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.5);animation:p 2s infinite;flex:0 0 auto}
+@keyframes p{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.banner b{font-size:19px;color:#fff;display:block}.banner span{color:#98a2b8;font-size:13.5px}
+.srow{display:flex;align-items:center;gap:14px;padding:17px 20px;margin-top:10px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.075)}
+.dot{width:9px;height:9px;border-radius:50%;background:#69738c;flex:0 0 auto}
+.dot.ok{background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.8)}.dot.bad{background:#f87171;box-shadow:0 0 10px rgba(248,113,113,.8)}
+.srow b{color:#fff;font-size:15px;font-weight:600}.srow small{color:#69738c;display:block;margin-top:2px;font-size:12.5px}
+.lat{margin-left:auto;text-align:right;color:#8b94ab;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;gap:2.5px;margin-top:6px;justify-content:flex-end}.bars i{width:4px;height:14px;border-radius:2px;background:rgba(255,255,255,.14)}
+.bars i.on{background:#34d399}
+@media(max-width:680px){main{padding:34px 16px 54px}.grid{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.post{grid-template-columns:1fr;gap:8px}nav .links a{padding:6px 8px;font-size:12.5px}.brand span{display:none}}
+</style></head><body><div class="bg"></div>
+<nav><div class="navin"><a class="brand" href="https://www.131403.xyz"><span class="mark">流</span><span>131403.xyz</span></a><div class="links"><a href="https://www.131403.xyz" class="">导航</a><a href="https://home-seven-puce.vercel.app" class="">工具箱</a><a href="https://liuyue-home.netlify.app" class="">博客</a><a href="https://home-production-d92fa331.up.railway.app" class="on">状态</a><a href="https://liuyue-home.fly.dev" class="">镜像</a></div></div></nav>
+<main><div class="hero"><div class="clock" id="clock"></div><h1>服务状态</h1><p class="sub">浏览器端实时探活 · 能连通即为可达</p></div>
+<div class="banner"><span class="pulse"></span><div><b id="sum">正在检测全部服务…</b><span id="sumsub">共 10 个服务</span></div></div><div class="srow"><span class="dot" id="d0"></span><div><b>云盘</b><small>cloud.131403.xyz</small></div><div class="lat"><span id="s0">检测中</span><div class="bars" id="b0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d1"></span><div><b>笔记</b><small>notes.131403.xyz</small></div><div class="lat"><span id="s1">检测中</span><div class="bars" id="b1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d2"></span><div><b>远程</b><small>remote.131403.xyz</small></div><div class="lat"><span id="s2">检测中</span><div class="bars" id="b2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d3"></span><div><b>导航</b><small>www.131403.xyz</small></div><div class="lat"><span id="s3">检测中</span><div class="bars" id="b3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d4"></span><div><b>工具箱</b><small>Vercel</small></div><div class="lat"><span id="s4">检测中</span><div class="bars" id="b4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d5"></span><div><b>博客</b><small>Netlify</small></div><div class="lat"><span id="s5">检测中</span><div class="bars" id="b5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d6"></span><div><b>镜像</b><small>Fly.io</small></div><div class="lat"><span id="s6">检测中</span><div class="bars" id="b6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d7"></span><div><b>短链接</b><small>Sink</small></div><div class="lat"><span id="s7">检测中</span><div class="bars" id="b7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d8"></span><div><b>每日新闻</b><small>60s</small></div><div class="lat"><span id="s8">检测中</span><div class="bars" id="b8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d9"></span><div><b>密码库</b><small>NodeWarden</small></div><div class="lat"><span id="s9">检测中</span><div class="bars" id="b9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<footer><div><a href="https://www.131403.xyz">导航</a><a href="https://home-seven-puce.vercel.app">工具箱</a><a href="https://liuyue-home.netlify.app">博客</a><a href="https://home-production-d92fa331.up.railway.app">状态</a><a href="https://liuyue-home.fly.dev">镜像</a></div><div>流阅 · LiuYue</div></footer></main><script>const S=["https://cloud.131403.xyz", "https://notes.131403.xyz", "https://remote.131403.xyz", "https://www.131403.xyz", "https://home-seven-puce.vercel.app", "https://liuyue-home.netlify.app", "https://liuyue-home.fly.dev", "https://sink.2276521796.workers.dev", "https://60s.2276521796.workers.dev", "https://nodewarden.2276521796.workers.dev"];
+let done=0,okc=0;
+S.forEach((u,i)=>{const t=Date.now();fetch(u,{mode:'no-cors',cache:'no-store'}).then(()=>{const ms=Date.now()-t;okc++;
+document.getElementById('d'+i).className='dot ok';document.getElementById('s'+i).textContent=ms+' ms';
+const n=ms<300?12:ms<800?9:ms<1500?6:3;[...document.getElementById('b'+i).children].forEach((b,j)=>b.className=j<n?'on':'');
+}).catch(()=>{document.getElementById('d'+i).className='dot bad';document.getElementById('s'+i).textContent='不可达';
+}).finally(()=>{if(++done===S.length){sum.textContent=okc===S.length?'全部服务正常运行':okc+' / '+S.length+' 个服务可达';
+sumsub.textContent='检测于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})}})});
+document.getElementById('clock').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
 </script></body></html>
-<!-- status v2 -->
