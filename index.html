@@ -1,83 +1,357 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>服务状态 · 131403.xyz</title><style>
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#ece7dd;background:#101014;min-height:100vh;-webkit-font-smoothing:antialiased}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 85% -10%,rgba(217,164,65,.14),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(94,114,160,.16),transparent 60%),linear-gradient(180deg,#121218,#0d0d11)}
-nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);background:rgba(16,16,20,.72);border-bottom:1px solid rgba(236,231,221,.08)}
-.navin{max-width:1060px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;color:#f5f1e8;text-decoration:none;font-weight:650;letter-spacing:.02em}
-.mark{width:31px;height:31px;flex:0 0 31px;border-radius:9px;background:linear-gradient(140deg,#e3b959,#b97f26);color:#1a1408;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;line-height:1}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>服务状态 · 131403.xyz</title><meta name="description" content="131403.xyz 全部服务的在线状态、延迟与 90 天可用率">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#ece7dd;background:#0f1115;min-height:100vh;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 480px at 85% -10%,rgba(92,221,139,.10),transparent 60%),radial-gradient(800px 500px at -10% 25%,rgba(94,114,160,.15),transparent 60%),linear-gradient(180deg,#11141a,#0c0e12)}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(18px);background:rgba(15,17,21,.74);border-bottom:1px solid rgba(236,231,221,.08)}
+.navin{max-width:920px;margin:0 auto;padding:13px 22px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:#f5f1e8;text-decoration:none;font-weight:650}
+.mark{width:31px;height:31px;border-radius:9px;background:linear-gradient(140deg,#e3b959,#b97f26);color:#1a1408;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
 nav .links{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
 nav .links a{color:#a49e90;text-decoration:none;font-size:13.5px;padding:7px 13px;border-radius:99px;transition:.15s}
 nav .links a:hover{color:#f5f1e8}nav .links a.on{color:#141108;background:#e3b959;font-weight:650}
-main{max-width:1060px;margin:0 auto;padding:56px 22px 72px}
-.hero{text-align:left;padding:10px 0 8px}
+main{max-width:920px;margin:0 auto;padding:52px 22px 72px}
 .eyebrow{font-size:12px;letter-spacing:.32em;color:#c9a44e;text-transform:uppercase;font-weight:650}
-h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:clamp(36px,6vw,56px);font-weight:600;letter-spacing:.01em;line-height:1.15;margin:14px 0 12px;color:#f7f3ea}
-h1 em{font-style:italic;color:#e3b959}
+h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:clamp(34px,6vw,52px);font-weight:600;line-height:1.15;margin:14px 0 10px;color:#f7f3ea}
+h1 em{font-style:italic;color:#5cdd8b}
 .sub{color:#a49e90;font-size:15px;line-height:1.7}
-.clock{color:#7d786c;font-size:13px;margin-top:10px;letter-spacing:.06em}
-.search{margin:28px 0 6px;max-width:480px;position:relative}
-.search input{width:100%;padding:13px 18px 13px 43px;border-radius:14px;border:1px solid rgba(236,231,221,.14);background:rgba(255,255,255,.04);color:#f5f1e8;font-size:15px;outline:none;transition:.2s}
-.search input:focus{border-color:rgba(227,185,89,.65);box-shadow:0 0 0 4px rgba(227,185,89,.14)}
-.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;opacity:.5}
-section{margin-top:44px}
-.sec{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
-.sec h2{font-family:Georgia,"Songti SC",serif;font-size:19px;font-weight:600;color:#f0ead d}
-.sec h2{color:#f0eadd}.sec span{font-size:12px;color:#7d786c;letter-spacing:.14em}
-.sec:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(227,185,89,.35),transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:13px}
-.card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;text-decoration:none;color:inherit;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(236,231,221,.09);transition:transform .18s,border-color .18s,background .18s}
-.card:hover{transform:translateY(-3px);border-color:rgba(227,185,89,.5);background:linear-gradient(165deg,rgba(227,185,89,.09),rgba(255,255,255,.025))}
-.ic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#e8c877;background:rgba(227,185,89,.1);border:1px solid rgba(227,185,89,.22)}
-.ic svg{width:21px;height:21px;display:block}
-.meta{display:block;min-width:0}
-.meta b{display:block;font-size:15px;color:#f5f1e8;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta span{display:block;font-size:12px;color:#8f897b;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.arr{margin-left:auto;color:#5d594e;flex:0 0 auto;transition:.18s;font-size:15px}
-.card:hover .arr{color:#e3b959;transform:translateX(3px)}
-footer{margin-top:64px;padding-top:24px;border-top:1px solid rgba(236,231,221,.08);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#6f6a5e;font-size:13px}
-footer a{color:#a49e90;text-decoration:none;margin-right:18px}footer a:hover{color:#e3b959}
-.bento{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:30px}
-.panel{padding:24px;border-radius:18px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(236,231,221,.09)}
-.panel h3{font-family:Georgia,"Songti SC",serif;font-size:18px;color:#f5f1e8;margin-bottom:6px;font-weight:600}
-.panel p{font-size:13px;color:#8f897b;margin-bottom:14px;line-height:1.6}
-textarea,input.in{width:100%;background:rgba(0,0,0,.3);border:1px solid rgba(236,231,221,.13);border-radius:12px;color:#f5f1e8;padding:12px 14px;font:inherit;font-size:14px;outline:none;resize:vertical}
-textarea:focus,input.in:focus{border-color:rgba(227,185,89,.65)}
-.btn{margin-top:12px;background:linear-gradient(120deg,#e3b959,#c08c2e);border:0;color:#1a1408;padding:10px 22px;border-radius:99px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.15s}
-.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.out{margin-top:14px;color:#e8c877;font-size:14px;word-break:break-all;line-height:1.7;font-variant-numeric:tabular-nums}
-.stats{display:flex;gap:28px;margin-top:16px}.stats div b{font-size:25px;color:#f5f1e8;display:block;font-family:Georgia,serif}.stats div span{font-size:12px;color:#8f897b}
-.wrap{max-width:720px;margin:0 auto}
-.post{padding:34px 2px;border-bottom:1px solid rgba(236,231,221,.09)}
-.post time{color:#c9a44e;font-size:12.5px;letter-spacing:.18em}
-.post h3{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#f7f3ea;line-height:1.35;margin-top:10px}
-.post p{color:#b3ad9f;line-height:1.9;margin-top:12px;font-size:15px}
-.tags{margin-top:16px}.tags i{font-style:normal;font-size:12px;color:#e8c877;border:1px solid rgba(227,185,89,.35);padding:3px 11px;border-radius:99px;margin-right:8px}
-.banner{display:flex;align-items:center;gap:16px;padding:24px 26px;border-radius:18px;margin-top:30px;background:linear-gradient(120deg,rgba(52,180,130,.13),rgba(255,255,255,.03));border:1px solid rgba(74,200,150,.3)}
-.pulse{width:13px;height:13px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 0 0 rgba(62,207,142,.5);animation:p 2s infinite;flex:0 0 auto}
-@keyframes p{70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.banner b{font-size:18px;color:#f5f1e8;display:block}.banner span{color:#8f897b;font-size:13.5px}
-.srow{display:flex;align-items:center;gap:14px;padding:16px 20px;margin-top:10px;border-radius:15px;background:rgba(255,255,255,.035);border:1px solid rgba(236,231,221,.08)}
-.dot{width:9px;height:9px;border-radius:50%;background:#6f6a5e;flex:0 0 auto}
-.dot.ok{background:#3ecf8e;box-shadow:0 0 10px rgba(62,207,142,.8)}.dot.bad{background:#f87171}
-.srow b{color:#f5f1e8;font-size:15px;font-weight:600}.srow small{color:#7d786c;display:block;margin-top:2px;font-size:12.5px}
-.lat{margin-left:auto;text-align:right;color:#8f897b;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bars{display:flex;gap:2.5px;margin-top:6px;justify-content:flex-end}.bars i{width:4px;height:13px;border-radius:2px;background:rgba(255,255,255,.13)}
-.bars i.on{background:#3ecf8e}
-@media(max-width:680px){main{padding:36px 16px 56px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px;gap:11px}.ic{flex-basis:38px;width:38px;height:38px}.arr{display:none}.bento{grid-template-columns:1fr}nav .links a{padding:6px 9px;font-size:12.5px}.brand .bn{display:none}}
-@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.overall{margin-top:32px;padding:30px 30px 26px;border-radius:20px;text-align:center;
+ background:linear-gradient(165deg,rgba(92,221,139,.12),rgba(255,255,255,.025));border:1px solid rgba(92,221,139,.32);transition:.4s}
+.overall.partial{background:linear-gradient(165deg,rgba(227,185,89,.13),rgba(255,255,255,.025));border-color:rgba(227,185,89,.4)}
+.overall.down{background:linear-gradient(165deg,rgba(248,113,113,.13),rgba(255,255,255,.025));border-color:rgba(248,113,113,.42)}
+.bigcheck{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:rgba(92,221,139,.16);border:1.5px solid rgba(92,221,139,.55);color:#5cdd8b;box-shadow:0 0 34px rgba(92,221,139,.22)}
+.overall.partial .bigcheck{background:rgba(227,185,89,.15);border-color:rgba(227,185,89,.55);color:#e3b959;box-shadow:0 0 34px rgba(227,185,89,.2)}
+.overall.down .bigcheck{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.55);color:#f87171;box-shadow:0 0 34px rgba(248,113,113,.2)}
+.bigcheck svg{width:30px;height:30px}
+.overall h2{font-family:Georgia,"Songti SC",serif;font-size:27px;font-weight:600;color:#f7f3ea}
+.overall .osub{color:#9a9587;font-size:13.5px;margin-top:8px}
+.ostats{display:flex;justify-content:center;gap:0;margin-top:24px;flex-wrap:wrap}
+.ostat{padding:0 30px;border-right:1px solid rgba(236,231,221,.12)}
+.ostat:last-child{border-right:0}
+.ostat b{display:block;font-size:24px;color:#f5f1e8;font-variant-numeric:tabular-nums;font-weight:650}
+.ostat span{font-size:12px;color:#8f897b;letter-spacing:.08em}
+.toolbar{display:flex;align-items:center;gap:14px;margin-top:22px;color:#8f897b;font-size:13px;flex-wrap:wrap}
+.toolbar .sp{flex:1}
+.btn{background:rgba(255,255,255,.05);border:1px solid rgba(236,231,221,.16);color:#ece7dd;padding:8px 18px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:rgba(92,221,139,.55);color:#5cdd8b}
+section{margin-top:40px}
+.sec{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.sec h2{font-family:Georgia,"Songti SC",serif;font-size:19px;font-weight:600;color:#f0eadd}
+.sec span{font-size:12px;color:#7d786c;letter-spacing:.14em}
+.sec .gstat{margin-left:auto;letter-spacing:0;color:#8f897b}
+.sec:after{display:none}
+.list{border-radius:18px;overflow:hidden;border:1px solid rgba(236,231,221,.09);background:rgba(255,255,255,.028)}
+.svc{padding:18px 22px 14px;border-bottom:1px solid rgba(236,231,221,.07);transition:background .15s}
+.svc:last-child{border-bottom:0}
+.svc:hover{background:rgba(255,255,255,.03)}
+.svc-head{display:flex;align-items:center;gap:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:#6f6a5e;flex:0 0 auto;transition:.3s}
+.dot.ok{background:#5cdd8b;box-shadow:0 0 11px rgba(92,221,139,.85)}
+.dot.slow{background:#e3b959;box-shadow:0 0 11px rgba(227,185,89,.8)}
+.dot.bad{background:#f87171;box-shadow:0 0 11px rgba(248,113,113,.8)}
+.svc-meta{min-width:0}
+.svc-meta a{text-decoration:none}
+.svc-meta b{color:#f5f1e8;font-size:15.5px;font-weight:620}
+.svc-meta a:hover b{color:#5cdd8b}
+.svc-meta small{display:block;color:#7d786c;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lat{margin-left:auto;color:#9a9587;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lat b{color:#ece7dd;font-weight:600}
+.pill{flex:0 0 auto;font-size:12px;font-weight:650;padding:4px 13px;border-radius:99px;letter-spacing:.04em}
+.pill.wait{color:#9a9587;background:rgba(255,255,255,.06);border:1px solid rgba(236,231,221,.14)}
+.pill.ok{color:#0d2417;background:#5cdd8b}
+.pill.slow{color:#241a05;background:#e3b959}
+.pill.bad{color:#2a0d0d;background:#f87171}
+.upbar{display:flex;gap:2px;margin-top:15px;height:30px;align-items:stretch}
+.upbar i{flex:1;border-radius:2.5px;background:rgba(255,255,255,.10);min-width:0;transition:transform .12s,filter .12s}
+.upbar i:hover{transform:scaleY(1.14);filter:brightness(1.35)}
+.upbar i.ok{background:#3fae6a}
+.upbar i.slow{background:#c9a44e}
+.upbar i.bad{background:#d95f5f}
+.upbar i.today{box-shadow:0 0 0 1.5px rgba(245,241,232,.55)}
+.upfoot{display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:#6f6a5e}
+.upfoot .upct{color:#9a9587;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:#8f897b;font-size:12.5px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.note{margin-top:14px;color:#6f6a5e;font-size:12.5px;line-height:1.7}
+footer{margin-top:56px;padding-top:24px;border-top:1px solid rgba(236,231,221,.08);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#6f6a5e;font-size:13px}
+footer a{color:#a49e90;text-decoration:none;margin-right:18px}footer a:hover{color:#5cdd8b}
+@media(max-width:680px){main{padding:34px 15px 54px}.ostat{padding:0 16px}.ostat b{font-size:19px}
+ .svc{padding:15px 15px 12px}.lat{display:none}nav .links a{padding:6px 9px;font-size:12.5px}.brand .bn{display:none}
+ .upbar{gap:1px;height:24px}.overall{padding:24px 16px 20px}}
 </style></head><body><div class="bg"></div>
 <nav><div class="navin"><a class="brand" href="https://www.131403.xyz"><span class="mark">流</span><span class="bn">131403.xyz</span></a><div class="links"><a href="https://www.131403.xyz" class="">导航</a><a href="https://tools.131403.xyz" class="">工具箱</a><a href="https://blog.131403.xyz" class="">博客</a><a href="https://status.131403.xyz" class="on">状态</a><a href="https://mirror.131403.xyz" class="">镜像</a></div></div></nav>
-<main><div class="hero"><div class="eyebrow">LiuYue · Status</div><h1>服务状态</h1><p class="sub">浏览器端实时探活，能连通即为可达。</p><div class="clock" id="clock"></div></div>
-<div class="banner"><span class="pulse"></span><div><b id="sum">正在检测全部服务…</b><span id="sumsub">共 10 个服务</span></div></div><div class="srow"><span class="dot" id="d0"></span><div><b>云盘</b><small>cloud.131403.xyz</small></div><div class="lat"><span id="s0">检测中</span><div class="bars" id="b0"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d1"></span><div><b>笔记</b><small>notes.131403.xyz</small></div><div class="lat"><span id="s1">检测中</span><div class="bars" id="b1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d2"></span><div><b>远程</b><small>remote.131403.xyz</small></div><div class="lat"><span id="s2">检测中</span><div class="bars" id="b2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d3"></span><div><b>导航</b><small>www.131403.xyz</small></div><div class="lat"><span id="s3">检测中</span><div class="bars" id="b3"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d4"></span><div><b>工具箱</b><small>tools.131403.xyz</small></div><div class="lat"><span id="s4">检测中</span><div class="bars" id="b4"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d5"></span><div><b>博客</b><small>blog.131403.xyz</small></div><div class="lat"><span id="s5">检测中</span><div class="bars" id="b5"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d6"></span><div><b>镜像</b><small>mirror.131403.xyz</small></div><div class="lat"><span id="s6">检测中</span><div class="bars" id="b6"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d7"></span><div><b>短链接</b><small>Sink</small></div><div class="lat"><span id="s7">检测中</span><div class="bars" id="b7"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d8"></span><div><b>每日新闻</b><small>60s</small></div><div class="lat"><span id="s8">检测中</span><div class="bars" id="b8"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="srow"><span class="dot" id="d9"></span><div><b>密码库</b><small>NodeWarden</small></div><div class="lat"><span id="s9">检测中</span><div class="bars" id="b9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-<footer><div><a href="https://www.131403.xyz">导航</a><a href="https://tools.131403.xyz">工具箱</a><a href="https://blog.131403.xyz">博客</a><a href="https://status.131403.xyz">状态</a><a href="https://mirror.131403.xyz">镜像</a></div><div>流阅 · LiuYue</div></footer></main><script>const S=["https://cloud.131403.xyz", "https://notes.131403.xyz", "https://remote.131403.xyz", "https://www.131403.xyz", "https://tools.131403.xyz", "https://blog.131403.xyz", "https://mirror.131403.xyz", "https://sink.2276521796.workers.dev", "https://60s.2276521796.workers.dev", "https://nodewarden.2276521796.workers.dev"];
-let done=0,okc=0;
-S.forEach((u,i)=>{const t=Date.now();fetch(u,{mode:'no-cors',cache:'no-store'}).then(()=>{const ms=Date.now()-t;okc++;
-document.getElementById('d'+i).className='dot ok';document.getElementById('s'+i).textContent=ms+' ms';
-const n=ms<300?12:ms<800?9:ms<1500?6:3;[...document.getElementById('b'+i).children].forEach((b,j)=>b.className=j<n?'on':'');
-}).catch(()=>{document.getElementById('d'+i).className='dot bad';document.getElementById('s'+i).textContent='不可达';
-}).finally(()=>{if(++done===S.length){sum.textContent=okc===S.length?'全部服务正常运行':okc+' / '+S.length+' 个服务可达';
-sumsub.textContent='检测于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false})}})});
-document.getElementById('clock').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+<main>
+<div class="eyebrow">LiuYue · Status</div>
+<h1>服务<em>状态</em></h1>
+<p class="sub">全部 15 个服务，浏览器端实时探活（每项测 3 次取中位延迟），每 60 秒自动刷新。</p>
+
+<div class="overall" id="overall">
+  <div class="bigcheck" id="ov-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+  <h2 id="ov-title">正在检测全部服务…</h2>
+  <div class="osub" id="checked">检测中</div>
+  <div class="ostats">
+    <div class="ostat"><b id="st-ok">—</b><span>可达服务</span></div>
+    <div class="ostat"><b id="st-up">—</b><span>当前可用率</span></div>
+    <div class="ostat"><b id="st-lat">—</b><span>平均延迟</span></div>
+  </div>
+</div>
+
+<div class="toolbar"><span id="countdown">60 秒后自动刷新</span><span class="sp"></span>
+<button class="btn" id="refresh">立即刷新</button></div>
+
+<section><div class="sec"><h2>核心服务</h2><span>CORE</span><span class="gstat" id="g-CORE"></span></div><div class="list"><div class="svc" id="svc0">
+  <div class="svc-head">
+    <span class="dot" id="d0"></span>
+    <div class="svc-meta"><a href="https://cloud.131403.xyz"><b>云盘</b></a><small>cloud.131403.xyz</small></div>
+    <span class="lat" id="l0">—</span>
+    <span class="pill wait" id="p0">检测中</span>
+  </div>
+  <div class="upbar" id="u0" role="img" aria-label="云盘 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c0">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc1">
+  <div class="svc-head">
+    <span class="dot" id="d1"></span>
+    <div class="svc-meta"><a href="https://notes.131403.xyz"><b>笔记</b></a><small>notes.131403.xyz</small></div>
+    <span class="lat" id="l1">—</span>
+    <span class="pill wait" id="p1">检测中</span>
+  </div>
+  <div class="upbar" id="u1" role="img" aria-label="笔记 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c1">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc2">
+  <div class="svc-head">
+    <span class="dot" id="d2"></span>
+    <div class="svc-meta"><a href="https://remote.131403.xyz"><b>远程</b></a><small>remote.131403.xyz</small></div>
+    <span class="lat" id="l2">—</span>
+    <span class="pill wait" id="p2">检测中</span>
+  </div>
+  <div class="upbar" id="u2" role="img" aria-label="远程 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c2">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc3">
+  <div class="svc-head">
+    <span class="dot" id="d3"></span>
+    <div class="svc-meta"><a href="https://rss.131403.xyz"><b>RSS 阅读</b></a><small>rss.131403.xyz</small></div>
+    <span class="lat" id="l3">—</span>
+    <span class="pill wait" id="p3">检测中</span>
+  </div>
+  <div class="upbar" id="u3" role="img" aria-label="RSS 阅读 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c3">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc4">
+  <div class="svc-head">
+    <span class="dot" id="d4"></span>
+    <div class="svc-meta"><a href="https://api.131403.xyz"><b>AI 接口</b></a><small>api.131403.xyz</small></div>
+    <span class="lat" id="l4">—</span>
+    <span class="pill wait" id="p4">检测中</span>
+  </div>
+  <div class="upbar" id="u4" role="img" aria-label="AI 接口 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c4">可用率 —</span><span>今天</span></div>
+</div></div></section><section><div class="sec"><h2>页面</h2><span>PAGES</span><span class="gstat" id="g-PAGES"></span></div><div class="list"><div class="svc" id="svc5">
+  <div class="svc-head">
+    <span class="dot" id="d5"></span>
+    <div class="svc-meta"><a href="https://www.131403.xyz"><b>导航</b></a><small>www.131403.xyz</small></div>
+    <span class="lat" id="l5">—</span>
+    <span class="pill wait" id="p5">检测中</span>
+  </div>
+  <div class="upbar" id="u5" role="img" aria-label="导航 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c5">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc6">
+  <div class="svc-head">
+    <span class="dot" id="d6"></span>
+    <div class="svc-meta"><a href="https://tools.131403.xyz"><b>工具箱</b></a><small>tools.131403.xyz</small></div>
+    <span class="lat" id="l6">—</span>
+    <span class="pill wait" id="p6">检测中</span>
+  </div>
+  <div class="upbar" id="u6" role="img" aria-label="工具箱 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c6">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc7">
+  <div class="svc-head">
+    <span class="dot" id="d7"></span>
+    <div class="svc-meta"><a href="https://blog.131403.xyz"><b>博客</b></a><small>blog.131403.xyz</small></div>
+    <span class="lat" id="l7">—</span>
+    <span class="pill wait" id="p7">检测中</span>
+  </div>
+  <div class="upbar" id="u7" role="img" aria-label="博客 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c7">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc8">
+  <div class="svc-head">
+    <span class="dot" id="d8"></span>
+    <div class="svc-meta"><a href="https://mirror.131403.xyz"><b>镜像</b></a><small>mirror.131403.xyz</small></div>
+    <span class="lat" id="l8">—</span>
+    <span class="pill wait" id="p8">检测中</span>
+  </div>
+  <div class="upbar" id="u8" role="img" aria-label="镜像 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c8">可用率 —</span><span>今天</span></div>
+</div></div></section><section><div class="sec"><h2>Cloudflare 应用</h2><span>WORKERS</span><span class="gstat" id="g-WORKERS"></span></div><div class="list"><div class="svc" id="svc9">
+  <div class="svc-head">
+    <span class="dot" id="d9"></span>
+    <div class="svc-meta"><a href="https://sink.2276521796.workers.dev"><b>短链接</b></a><small>Sink</small></div>
+    <span class="lat" id="l9">—</span>
+    <span class="pill wait" id="p9">检测中</span>
+  </div>
+  <div class="upbar" id="u9" role="img" aria-label="短链接 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c9">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc10">
+  <div class="svc-head">
+    <span class="dot" id="d10"></span>
+    <div class="svc-meta"><a href="https://nodewarden.2276521796.workers.dev"><b>密码库</b></a><small>NodeWarden</small></div>
+    <span class="lat" id="l10">—</span>
+    <span class="pill wait" id="p10">检测中</span>
+  </div>
+  <div class="upbar" id="u10" role="img" aria-label="密码库 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c10">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc11">
+  <div class="svc-head">
+    <span class="dot" id="d11"></span>
+    <div class="svc-meta"><a href="https://60s.2276521796.workers.dev"><b>每日新闻</b></a><small>60s API</small></div>
+    <span class="lat" id="l11">—</span>
+    <span class="pill wait" id="p11">检测中</span>
+  </div>
+  <div class="upbar" id="u11" role="img" aria-label="每日新闻 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c11">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc12">
+  <div class="svc-head">
+    <span class="dot" id="d12"></span>
+    <div class="svc-meta"><a href="https://cloud-notepad.2276521796.workers.dev"><b>云记事本</b></a><small>Cloud Notepad</small></div>
+    <span class="lat" id="l12">—</span>
+    <span class="pill wait" id="p12">检测中</span>
+  </div>
+  <div class="upbar" id="u12" role="img" aria-label="云记事本 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c12">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc13">
+  <div class="svc-head">
+    <span class="dot" id="d13"></span>
+    <div class="svc-meta"><a href="https://bark-serverless-worker.2276521796.workers.dev"><b>推送</b></a><small>Bark</small></div>
+    <span class="lat" id="l13">—</span>
+    <span class="pill wait" id="p13">检测中</span>
+  </div>
+  <div class="upbar" id="u13" role="img" aria-label="推送 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c13">可用率 —</span><span>今天</span></div>
+</div><div class="svc" id="svc14">
+  <div class="svc-head">
+    <span class="dot" id="d14"></span>
+    <div class="svc-meta"><a href="https://muse-task-coordinator.2276521796.workers.dev"><b>任务中枢</b></a><small>M_Bot</small></div>
+    <span class="lat" id="l14">—</span>
+    <span class="pill wait" id="p14">检测中</span>
+  </div>
+  <div class="upbar" id="u14" role="img" aria-label="任务中枢 90 天可用率"></div>
+  <div class="upfoot"><span>90 天前</span><span class="upct" id="c14">可用率 —</span><span>今天</span></div>
+</div></div></section>
+
+<div class="legend">
+  <span><i style="background:#3fae6a"></i>正常</span>
+  <span><i style="background:#c9a44e"></i>响应慢（&gt;1.2 秒）</span>
+  <span><i style="background:#d95f5f"></i>不可达</span>
+  <span><i style="background:rgba(255,255,255,.10)"></i>无数据</span>
+</div>
+<p class="note">90 天可用率条：每格一天，悬停看日期。历史从你第一次打开本页起逐日记录在本机浏览器里（灰色为无数据，不编造）；同一天多次检测取最差状态。延迟为你当前网络到各服务的往返时间。</p>
+
+<footer><div><a href="https://www.131403.xyz">导航</a><a href="https://tools.131403.xyz">工具箱</a><a href="https://blog.131403.xyz">博客</a><a href="https://status.131403.xyz">状态</a><a href="https://mirror.131403.xyz">镜像</a></div><div>流阅 · LiuYue</div></footer>
+</main><script>
+const S = [{"name": "云盘", "host": "cloud.131403.xyz", "url": "https://cloud.131403.xyz"}, {"name": "笔记", "host": "notes.131403.xyz", "url": "https://notes.131403.xyz"}, {"name": "远程", "host": "remote.131403.xyz", "url": "https://remote.131403.xyz"}, {"name": "RSS 阅读", "host": "rss.131403.xyz", "url": "https://rss.131403.xyz"}, {"name": "AI 接口", "host": "api.131403.xyz", "url": "https://api.131403.xyz"}, {"name": "导航", "host": "www.131403.xyz", "url": "https://www.131403.xyz"}, {"name": "工具箱", "host": "tools.131403.xyz", "url": "https://tools.131403.xyz"}, {"name": "博客", "host": "blog.131403.xyz", "url": "https://blog.131403.xyz"}, {"name": "镜像", "host": "mirror.131403.xyz", "url": "https://mirror.131403.xyz"}, {"name": "短链接", "host": "Sink", "url": "https://sink.2276521796.workers.dev"}, {"name": "密码库", "host": "NodeWarden", "url": "https://nodewarden.2276521796.workers.dev"}, {"name": "每日新闻", "host": "60s API", "url": "https://60s.2276521796.workers.dev"}, {"name": "云记事本", "host": "Cloud Notepad", "url": "https://cloud-notepad.2276521796.workers.dev"}, {"name": "推送", "host": "Bark", "url": "https://bark-serverless-worker.2276521796.workers.dev"}, {"name": "任务中枢", "host": "M_Bot", "url": "https://muse-task-coordinator.2276521796.workers.dev"}];
+const GROUPS = [{"id": "CORE", "count": 5}, {"id": "PAGES", "count": 4}, {"id": "WORKERS", "count": 6}];
+const DAYS = 90, KEY = 'liuyue-status-history-v1';
+const $ = id => document.getElementById(id);
+function dayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function loadHist(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function saveHist(h){try{localStorage.setItem(KEY,JSON.stringify(h))}catch(e){}}
+let hist = loadHist();
+
+function renderBars(i){
+  const bar = $('u'+i); bar.innerHTML='';
+  const today = new Date(); let known=0, good=0;
+  for(let k=DAYS-1;k>=0;k--){
+    const d=new Date(today); d.setDate(d.getDate()-k);
+    const key=dayKey(d), rec=(hist[key]||{})[S[i].url];
+    const seg=document.createElement('i');
+    let label = key+' · ';
+    if(rec){ seg.className=rec; known++; if(rec!=='bad')good++;
+      label += rec==='ok'?'正常':rec==='slow'?'较慢':'不可达'; }
+    else label += '无数据';
+    if(k===0){seg.classList.add('today'); label+='（今天）';}
+    seg.title=label; bar.appendChild(seg);
+  }
+  $('c'+i).textContent = known
+    ? '可用率 '+(good/known*100).toFixed(known>9?1:0)+'% · 已记录 '+known+' 天'
+    : '可用率 — · 从今天开始记录';
+}
+
+async function probe(url){
+  // 3 pings, median latency; no-cors so any HTTP response counts reachable
+  const times=[];
+  for(let n=0;n<3;n++){
+    const t=performance.now();
+    const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),8000);
+    try{ await fetch(url+(url.includes('?')?'&':'?')+'_p='+Date.now()+'_'+n,
+        {mode:'no-cors',cache:'no-store',signal:ctl.signal});
+      times.push(performance.now()-t);
+    }catch(e){ /* unreachable this try */ }
+    clearTimeout(to);
+  }
+  if(!times.length) return {state:'bad',ms:null};
+  times.sort((a,b)=>a-b);
+  const ms=Math.round(times[Math.floor(times.length/2)]);
+  return {state: ms<1200?'ok':'slow', ms};
+}
+
+let checking=false, countdown=60;
+async function checkAll(){
+  if(checking) return; checking=true; countdown=60;
+  $('refresh').textContent='检测中…';
+  const results = await Promise.all(S.map(async (s,i)=>{
+    const r = await probe(s.url);
+    const d=$('d'+i), p=$('p'+i), l=$('l'+i);
+    d.className='dot '+r.state; p.className='pill '+r.state;
+    p.textContent = r.state==='ok'?'运行中':r.state==='slow'?'响应慢':'不可达';
+    l.innerHTML = r.ms==null?'—':'<b>'+r.ms+'</b> ms';
+    const today=dayKey(new Date());
+    hist[today]=hist[today]||{};
+    const prev=hist[today][s.url];
+    // worst state of the day wins, so a later recovery doesn't erase an outage
+    const rank={ok:0,slow:1,bad:2};
+    if(!prev || rank[r.state]>rank[prev]) hist[today][s.url]=r.state;
+    renderBars(i);
+    return r;
+  }));
+  // prune history older than 90 days
+  const cutoff=new Date(); cutoff.setDate(cutoff.getDate()-DAYS);
+  Object.keys(hist).forEach(k=>{if(k<dayKey(cutoff))delete hist[k]});
+  saveHist(hist);
+
+  const okN=results.filter(r=>r.state==='ok').length;
+  const slowN=results.filter(r=>r.state==='slow').length;
+  const badN=results.filter(r=>r.state==='bad').length;
+  const lats=results.filter(r=>r.ms!=null).map(r=>r.ms);
+  const avg=lats.length?Math.round(lats.reduce((a,b)=>a+b,0)/lats.length):null;
+  const ov=$('overall');
+  ov.className='overall'+(badN===S.length?' down':(badN||slowN)?' partial':'');
+  $('ov-title').textContent = badN===S.length?'全部服务不可达'
+    : badN? badN+' 个服务不可达'
+    : slowN? '全部可达，'+slowN+' 个响应较慢'
+    : '全部服务正常运行';
+  $('ov-icon').innerHTML = badN
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v8M12 17.5v.5"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+  $('st-ok').textContent=(okN+slowN)+' / '+S.length;
+  $('st-up').textContent=Math.round((okN+slowN)/S.length*100)+'%';
+  $('st-lat').textContent=avg==null?'—':avg+' ms';
+  let idx=0;
+  GROUPS.forEach(g=>{
+    const slice=results.slice(idx,idx+g.count); idx+=g.count;
+    const up=slice.filter(r=>r.state!=='bad').length;
+    $('g-'+g.id).textContent=up+' / '+g.count+' 可达';
+  });
+  $('checked').textContent='上次检测 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  $('refresh').textContent='立即刷新';
+  checking=false;
+}
+S.forEach((s,i)=>renderBars(i));
+checkAll();
+$('refresh').addEventListener('click',checkAll);
+setInterval(()=>{ if(checking)return;
+  if(--countdown<=0){checkAll();return;}
+  $('countdown').textContent=countdown+' 秒后自动刷新';
+},1000);
 </script></body></html>
