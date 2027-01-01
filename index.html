@@ -82,8 +82,55 @@ footer a{color:#a49e90;text-decoration:none;margin-right:18px}footer a:hover{col
 @media(max-width:680px){main{padding:34px 15px 54px}.ostat{padding:0 16px}.ostat b{font-size:19px}
  .svc{padding:15px 15px 12px}.lat{display:none}nav .links a{padding:6px 9px;font-size:12.5px}.brand .bn{display:none}
  .upbar{gap:1px;height:24px}.overall{padding:24px 16px 20px}}
+
+/* pretty-v2 unified design layer */
+:root{--gold:#e3b959;--gold2:#f2d492;--ink:#f5f1e8;--mut:#a49e90;--line:rgba(236,231,221,.1);--glass:rgba(255,255,255,.045)}
+::selection{background:rgba(227,185,89,.35);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(227,185,89,.28);border-radius:99px;border:2px solid #101014}::-webkit-scrollbar-track{background:transparent}
+body{background:#0c0c10!important}
+.bg{background:
+ radial-gradient(1000px 560px at 88% -12%,rgba(227,185,89,.17),transparent 62%),
+ radial-gradient(820px 520px at -12% 28%,rgba(94,114,160,.18),transparent 62%),
+ radial-gradient(640px 420px at 55% 115%,rgba(185,127,38,.1),transparent 65%),
+ linear-gradient(180deg,#121218,#0b0b0f)!important}
+.bg:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 55%);opacity:.35}
+nav,.nav{backdrop-filter:blur(20px) saturate(1.4)!important;background:rgba(13,13,17,.68)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.mark{border-radius:10px!important;background:linear-gradient(140deg,#f2d492,#c9973f 55%,#9a6a1f)!important;box-shadow:0 6px 18px rgba(227,185,89,.32),inset 0 1px 0 rgba(255,255,255,.5)}
+nav .links a,#menu a{border-radius:99px;transition:all .2s}
+nav .links a:hover,#menu a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+nav .links a.on,#menu a.on{background:linear-gradient(140deg,#f2d492,#d9a441)!important;color:#1a1408!important;font-weight:700;box-shadow:0 5px 16px rgba(227,185,89,.3)}
+main{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main{animation:none}.card,.tool,.svc,.post-entry{transition:none!important}}
+h1{letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+h1 em{background:linear-gradient(120deg,#f6dfa8,#e3b959 55%,#b97f26);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.eyebrow{color:var(--gold)!important}
+.search input,.in,textarea.in,select.in{background:rgba(255,255,255,.05)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.22);transition:all .2s}
+.search input:focus,.in:focus{border-color:rgba(227,185,89,.65)!important;box-shadow:0 0 0 4px rgba(227,185,89,.14),0 12px 28px rgba(0,0,0,.28)!important;outline:none}
+.card,.tool,.svc,.post-entry,.profile,.overall,.list,.side,.outbox{
+ background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.02))!important;
+ border:1px solid var(--line)!important;border-radius:18px!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.06)!important;
+ backdrop-filter:blur(12px);transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s,box-shadow .22s}
+.card:hover,.post-entry:hover{transform:translateY(-4px);border-color:rgba(227,185,89,.5)!important;box-shadow:0 20px 42px rgba(0,0,0,.38),0 0 0 1px rgba(227,185,89,.12),0 14px 34px rgba(227,185,89,.1)!important}
+.ic{border-radius:13px!important;background:linear-gradient(150deg,rgba(227,185,89,.18),rgba(227,185,89,.05))!important;border:1px solid rgba(227,185,89,.28)!important;color:var(--gold2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.25)}
+.card:hover .ic{color:#ffe9b8!important}
+.arr{transition:transform .22s,color .22s}.card:hover .arr{transform:translateX(3px);color:var(--gold)}
+.sec h2{letter-spacing:.02em}
+.btn{background:linear-gradient(140deg,#f2d492,#d9a441)!important;color:#1a1408!important;border:0!important;border-radius:12px!important;font-weight:700;box-shadow:0 8px 20px rgba(227,185,89,.26);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(227,185,89,.34)}
+.btn.ghost{background:rgba(255,255,255,.05)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none}
+.lockbtn{transition:all .2s}.lockbtn:hover{border-color:rgba(227,185,89,.55);color:var(--gold2)}
+#gate .box{border-radius:22px!important;background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03))!important;border:1px solid var(--line)!important;box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(18px)}
+.tag,.cat,.pill{border-radius:99px!important}
+footer{color:#6f6a5e}
+@media(max-width:640px){
+ .navin{padding:11px 14px;gap:12px}nav .links a{padding:6px 9px;font-size:12.5px}.bn{display:none}
+ main{padding:36px 16px 56px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px;gap:10px;border-radius:15px}
+ .ic{flex-basis:38px;width:38px;height:38px}.meta b{font-size:13.5px}.meta span{font-size:11px}.arr{display:none}
+}
 </style></head><body><div class="bg"></div>
-<nav><div class="navin"><a class="brand" href="https://www.131403.xyz"><span class="mark">流</span><span class="bn">131403.xyz</span></a><div class="links"><a href="https://www.131403.xyz" class="">导航</a><a href="https://tools.131403.xyz" class="">工具箱</a><a href="https://blog.131403.xyz" class="">博客</a><a href="https://status.131403.xyz" class="on">状态</a><a href="https://mirror.131403.xyz" class="">镜像</a></div></div></nav>
+<nav><div class="navin"><a class="brand" href="https://www.131403.xyz"><span class="mark">流</span><span class="bn">131403.xyz</span></a><div class="links"><a href="https://www.131403.xyz" class="">导航</a><a href="https://sites.131403.xyz" class="">有用的网站</a><a href="https://tools.131403.xyz" class="">工具箱</a><a href="https://blog.131403.xyz" class="">博客</a><a href="https://status.131403.xyz" class="on">状态</a><a href="https://mirror.131403.xyz" class="">镜像</a></div></div></nav>
 <main>
 <div class="eyebrow">LiuYue · Status</div>
 <h1>服务<em>状态</em></h1>
